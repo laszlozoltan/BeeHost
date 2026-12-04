@@ -1,0 +1,39 @@
+# Naponta egyszer: a BeeHost-oldalak (/BeeHost/… útvonalak) napi látogatószáma az elmúlt évből a GoatCounterből,
+# stats/visits.json-ba mentve (a főoldal alján hisztogramként jelenik meg).
+# Kell hozzá a GOATCOUNTER_TOKEN repository secret (GoatCounter API-kulcs "Read statistics" joggal) –
+# ugyanaz a kulcs, mint a personal repóban.
+name: Visit statistics
+
+on:
+  schedule:
+    - cron: "27 2 * * *"   # minden nap 06:30 UTC
+  workflow_dispatch:        # "Run workflow" gomb az Actions fülön
+
+permissions:
+  contents: write
+
+jobs:
+  update:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Fetch daily BeeHost visitors from GoatCounter
+        env:
+          GC_TOKEN: ${{ secrets.GOATCOUNTER_TOKEN }}
+        run: |
+          start=$(date -u -d '366 days ago' +%Y-%m-%dT00:00:00Z)
+          end=$(date -u +%Y-%m-%dT23:00:00Z)
+          curl -sSf -G -H "Authorization: Bearer $GC_TOKEN" -H "Content-Type: application/json" \
+            --data-urlencode "start=$start" --data-urlencode "end=$end" --data-urlencode "filter=/BeeHost" \
+            "https://laszlozoltan.goatcounter.com/api/v0/stats/total" -o raw.json
+          mkdir -p stats
+          jq '{updated: (now|todate), days: (.stats | map({key: .day, value: .daily}) | from_entries)}' raw.json > stats/visits.json
+          rm raw.json
+
+      - name: Commit if changed
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add stats/visits.json
+          git diff --cached --quiet || git commit -m "Update visit statistics" && git push
