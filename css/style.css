@@ -446,3 +446,12 @@ input:focus,select:focus,textarea:focus{outline:2px solid var(--teaberry);outlin
 .refs p{margin:12px 0;color:var(--muted)}
 .reflist{padding-left:1.4em;font-size:13px;line-height:1.5}
 .reflist li{margin:3px 0;overflow-wrap:anywhere}
+/* látogatottság (js/stats.js) */
+footer .views{flex-basis:100%;opacity:.85}
+.visits{padding-block:36px}
+.visits h3{margin:0 0 12px}
+.visits svg{width:100%;max-width:760px;height:auto;display:block}
+.visits svg .bar{fill:var(--orchid)}
+.visits svg .bar.cur{fill:var(--orchid);opacity:.5}
+.visits svg text{font:12px var(--f-ui);fill:var(--muted)}
+.visits .note{font-family:var(--f-ui);font-size:13.5px;color:var(--muted);margin-top:8px}
