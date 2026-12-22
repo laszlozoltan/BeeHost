@@ -455,3 +455,10 @@ footer .views{flex-basis:100%;opacity:.85}
 .visits svg .bar.cur{fill:var(--orchid);opacity:.5}
 .visits svg text{font:12px var(--f-ui);fill:var(--muted)}
 .visits .note{font-family:var(--f-ui);font-size:13.5px;color:var(--muted);margin-top:8px}
+/* 2025-ös előzetes eredmények (eredmenyek.html) */
+.g-bar.c{background:var(--teaberry)}
+.legend .lc::before{background:var(--teaberry)}
+.splist .cf{font-family:var(--f-ui);font-size:12px;color:var(--muted)}
+.splist .new{font-family:var(--f-ui);font-size:11px;font-weight:700;text-transform:uppercase;letter-spacing:.04em;background:var(--banana);color:var(--ink);padding:1px 5px;border-radius:3px;vertical-align:1px}
+.note .cf{font-family:var(--f-ui);color:var(--muted)}
+.note .new{font-family:var(--f-ui);font-size:11px;font-weight:700;text-transform:uppercase;background:var(--banana);color:var(--ink);padding:1px 5px;border-radius:3px}
