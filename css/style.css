@@ -462,3 +462,12 @@ footer .views{flex-basis:100%;opacity:.85}
 .splist .new{font-family:var(--f-ui);font-size:11px;font-weight:700;text-transform:uppercase;letter-spacing:.04em;background:var(--banana);color:var(--ink);padding:1px 5px;border-radius:3px;vertical-align:1px}
 .note .cf{font-family:var(--f-ui);color:var(--muted)}
 .note .new{font-family:var(--f-ui);font-size:11px;font-weight:700;text-transform:uppercase;background:var(--banana);color:var(--ink);padding:1px 5px;border-radius:3px}
+
+/* infografika 2025 – sötét sáv */
+.infog{background:#141420;color:#F3EFE6}
+.infog .eyebrow{color:#E2B93B}
+.infog h2{color:#F3EFE6}
+.infog-fig{margin:28px auto 0;max-width:900px}
+.infog-fig img{display:block;width:100%;height:auto;border-radius:14px}
+.infog-dl{max-width:900px;margin:16px auto 0;font-size:15px;color:#B8B4C8}
+.infog-dl a{color:#E2B93B}
